@@ -34,6 +34,7 @@ document.querySelectorAll('.card, .project, .section-heading').forEach(element =
 const projectData = {
   "black-manager": {
     number: "PROJECT 01",
+    page: "projects/black-manager.html",
     title: "BLACK MANAGER",
     description: "Telegram-бот для управления игровыми сообществами: модерация, ранги и права администраторов, статистика активности, мини-игры и информация о серверах BLACK RUSSIA.",
     links: [{ label: "Открыть бота", url: "https://t.me/BlackManagerBRBot" }],
@@ -47,6 +48,7 @@ const projectData = {
   },
   "ads-world": {
     number: "PROJECT 02",
+    page: "projects/ads-world.html",
     title: "ADS WORLD",
     description: "Рекламная платформа внутри Telegram: приём заявок, проверка администраторами и публикация одобренной рекламы в канале.",
     links: [
@@ -63,6 +65,7 @@ const projectData = {
   },
   "hadidja-courses": {
     number: "PROJECT 03",
+    page: "projects/hadidja-courses.html",
     title: "HADIDJA COURSES",
     description: "Telegram-магазин онлайн-курсов с каталогом, категориями, поиском и оформлением заявок.",
     links: [{ label: "Открыть бота", url: "https://t.me/HadidjaCoursesBot" }],
@@ -133,6 +136,13 @@ document.querySelectorAll(".project[data-project]").forEach(card => {
       note.className = "project-access";
       note.textContent = project.note;
       actions.appendChild(note);
+    }
+    if (project.page) {
+      const details = document.createElement("a");
+      details.className = "button secondary";
+      details.href = project.page;
+      details.textContent = "Подробнее о проекте ↗";
+      actions.appendChild(details);
     }
 
     const features = document.getElementById("modalFeatures");
