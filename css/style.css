@@ -742,3 +742,18 @@ body.modal-open {
 @media (max-width: 750px) {
   nav.active { max-height: 480px; }
 }
+
+/* === NOVEX: цены v2, технологии, кнопки проектов === */
+#pricing .cards { grid-template-columns: repeat(2, 1fr); }
+.price-list { list-style: none; width: 100%; margin-top: 8px; }
+.price-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid #1b303a; font-size: 13px; color: var(--muted); }
+.price-list li:last-child { border-bottom: 0; }
+.price-list strong { color: var(--cyan); font-size: 15px; white-space: nowrap; }
+.price-action { text-align: center; margin-top: 35px; }
+.project-tech { display: block; margin-top: 12px; color: #617680; font-size: 11px; letter-spacing: 1px; }
+.project-access { display: inline-block; margin-top: 4px; color: var(--muted); font-size: 12px; letter-spacing: 1px; }
+.modal-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+@media (max-width: 750px) {
+  #pricing .cards { grid-template-columns: 1fr; }
+  .price-list li { flex-direction: column; gap: 4px; }
+}

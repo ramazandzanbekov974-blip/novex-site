@@ -35,48 +35,55 @@ const projectData = {
   "black-manager": {
     number: "PROJECT 01",
     title: "BLACK MANAGER",
-    description: "Telegram-бот для управления игровым сообществом. Инструменты модерации, контроля участников и администрирования в одном месте.",
-    link: "https://t.me/BlackManagerBRBot",
+    description: "Telegram-бот для управления игровыми сообществами: модерация, ранги и права администраторов, статистика активности, мини-игры и информация о серверах BLACK RUSSIA.",
+    links: [{ label: "Открыть бота", url: "https://t.me/BlackManagerBRBot" }],
     features: [
       ["Модерация", "Предупреждения, муты и блокировки."],
-      ["Управление", "Ранги и права доступа."],
-      ["Статистика", "Статистика и активность участников."],
-      ["Инструменты", "Упоминания и мини-игры."],
-      ["BLACK RUSSIA", "Информация об онлайне игровых серверов."]
+      ["Управление", "Ранги и права администраторов."],
+      ["Статистика", "Статистика сообщений и активности."],
+      ["Инструменты", "Списки пользователей, упоминания участников и мини-игры."],
+      ["BLACK RUSSIA", "Информация о серверах."]
     ]
   },
   "ads-world": {
     number: "PROJECT 02",
     title: "ADS WORLD",
-    description: "Telegram-проект для приёма рекламных заявок, их проверки администраторами и публикации одобренной рекламы.",
-    link: "https://t.me/AdsWorldAssistantBot",
+    description: "Рекламная платформа внутри Telegram: приём заявок, проверка администраторами и публикация одобренной рекламы в канале.",
+    links: [
+      { label: "Открыть бота", url: "https://t.me/AdsWorldAssistantBot" },
+      { label: "Канал проекта", url: "https://t.me/adsworld_news" }
+    ],
     features: [
-      ["Заявки", "Приём рекламных предложений."],
-      ["Модерация", "Одобрение и отклонение заявок."],
-      ["Публикация", "Размещение одобренной рекламы в канале."],
-      ["Статистика", "Учёт рекламных заявок."]
+      ["Заявки", "Приём рекламных заявок в Telegram."],
+      ["Проверка", "Одобрение и отклонение заявок администраторами."],
+      ["Публикация", "Ручная и автоматическая публикация в канале."],
+      ["Статистика", "Административная статистика по заявкам."],
+      ["Доступ", "Контроль прав и список разрешённых отправителей."]
     ]
   },
   "hadidja-courses": {
     number: "PROJECT 03",
     title: "HADIDJA COURSES",
-    description: "Telegram-магазин онлайн-курсов с каталогом, категориями, поиском и оформлением заказов.",
-    link: "https://t.me/HadidjaCoursesBot",
+    description: "Telegram-магазин онлайн-курсов с каталогом, категориями, поиском и оформлением заявок.",
+    links: [{ label: "Открыть бота", url: "https://t.me/HadidjaCoursesBot" }],
     features: [
-      ["Каталог", "Список доступных курсов."],
-      ["Категории", "Удобная сортировка курсов."],
-      ["Поиск", "Поиск нужного обучения."],
-      ["Заказы", "Отправка заявок администраторам."]
+      ["Каталог", "Курсы по категориям с карточками и описаниями."],
+      ["Поиск", "Быстрый поиск нужного курса."],
+      ["Заявки", "Оформление заявок. Оплату подтверждает администратор."],
+      ["Управление", "Добавление и редактирование курсов из админки."]
     ]
   },
   "safepoint": {
     number: "PROJECT 04",
     title: "SAFEPOINT",
-    description: "AI-модератор Telegram-сообществ. Помогает поддерживать порядок и защищать участников.",
-    link: "",
+    description: "Анализирует контекст сообщений, выявляет признаки угроз, травли, доксинга и шантажа. Учитывает контекст, чтобы отличать шутки от серьёзных угроз, и уведомляет администраторов. Инциденты сохраняются, доступна статистика.",
+    links: [{ label: "Запросить доступ", url: "https://t.me/F_FBR_F" }],
+    note: "Доступ по запросу",
     features: [
-      ["AI-модерация", "Автоматический контроль сообщений в сообществе."],
-      ["Защита", "Помощь администраторам в поддержании порядка."]
+      ["Анализ контекста", "Учитывает контекст, а не отдельные грубые слова."],
+      ["Выявление рисков", "Признаки угроз, травли, доксинга и шантажа."],
+      ["Уведомления", "Администраторы получают сообщения об инцидентах."],
+      ["Инциденты", "Сохранение случаев и статистика."]
     ]
   }
 };
@@ -103,12 +110,29 @@ document.querySelectorAll(".project[data-project]").forEach(card => {
     document.getElementById("modalDescription").textContent =
       project.description;
     const modalLink = document.getElementById("modalLink");
-    if (project.link) {
-      modalLink.href = project.link;
-      modalLink.style.display = "";
-    } else {
-      modalLink.removeAttribute("href");
-      modalLink.style.display = "none";
+    modalLink.style.display = "none";
+    let actions = document.getElementById("modalActions");
+    if (!actions) {
+      actions = document.createElement("div");
+      actions.id = "modalActions";
+      actions.className = "modal-actions";
+      modalLink.parentNode.insertBefore(actions, modalLink);
+    }
+    actions.replaceChildren();
+    (project.links || []).forEach((item, index) => {
+      const link = document.createElement("a");
+      link.className = "button " + (index === 0 ? "primary" : "secondary");
+      link.href = item.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = item.label + " ↗";
+      actions.appendChild(link);
+    });
+    if (project.note) {
+      const note = document.createElement("span");
+      note.className = "project-access";
+      note.textContent = project.note;
+      actions.appendChild(note);
     }
 
     const features = document.getElementById("modalFeatures");
